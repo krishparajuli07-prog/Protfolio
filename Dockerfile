@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1.7
 # Multi-stage: node build -> nginx-unprivileged runtime. No secrets in image.
 # Vendor-neutral app: pure static dist/, no vendor SDK. Base images pinned by digest.
-ARG NODE_TAG=22-alpine
+ARG NODE_TAG=24.23.0-alpine
 ARG NGINX_TAG=stable-alpine
-FROM node:${NODE_TAG}@sha256:0a7108bf6c7bf5de370ffb1a3ed6be93d405b43ff159f681a8d18c0e2bc2e402 AS build
+FROM node:${NODE_TAG}@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c AS build
 WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci --no-audit --no-fund
