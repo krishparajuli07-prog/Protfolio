@@ -1,5 +1,5 @@
-FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:15c994d10d6d78658721c3bcafff14cb281fba2a4bdf9d5ba92c416a472516e3
-# Patch the pinned base: CVE-2026-4775 is fixed in tiff 4.7.2-r0.
+FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
+# Apply security updates for the pinned Alpine release.
 USER root
-RUN apk add --no-cache --upgrade 'tiff>=4.7.2-r0'
+RUN apk upgrade --no-cache
 USER nginx
