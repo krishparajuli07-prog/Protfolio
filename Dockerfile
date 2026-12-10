@@ -14,6 +14,9 @@ ENV SITE_URL=${SITE_URL} BASE_PATH=${BASE_PATH}
 RUN npm run build
 
 FROM nginx/nginx-unprivileged:${NGINX_TAG}@sha256:169b069632fc542f6cee7a4bc7df2c50c27364faa26df14a0fbff44ea2092607 AS runtime
+# Apply the BusyBox fix released after the pinned image was built.
+USER root
+RUN apk add --no-cache --upgrade 'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32'
 ARG BASE_PATH=
 COPY --from=build /app/dist /usr/share/nginx/html${BASE_PATH}/
 COPY --from=build /app/deploy/generated/nginx.conf /etc/nginx/conf.d/default.conf
