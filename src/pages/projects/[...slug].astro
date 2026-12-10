@@ -38,29 +38,31 @@ const { Content } = await render(p);
   </ul>
   {p.data.findings.length > 0 && (
     <>
-      <h2>Findings (CVSS v3.1)</h2>
-      <table class="findings">
-        <thead>
-          <tr>
-            <th>Finding</th>
-            <th>Severity</th>
-            <th>CVSS</th>
-            <th>Notes</th>
-          </tr>
-        </thead>
-        <tbody>
-          {p.data.findings.map((f: any) => (
+      <h2 id="findings-title">Findings (CVSS v3.1)</h2>
+      <div class="findings-scroll" role="region" aria-labelledby="findings-title" tabindex="0">
+        <table class="findings">
+          <thead>
             <tr>
-              <td>{f.title}</td>
-              <td>{f.severity}</td>
-              <td>
-                <code>{f.cvss}</code>
-              </td>
-              <td>{f.description}</td>
+              <th>Finding</th>
+              <th>Severity</th>
+              <th>CVSS</th>
+              <th>Notes</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {p.data.findings.map((f: any) => (
+              <tr>
+                <td>{f.title}</td>
+                <td>{f.severity}</td>
+                <td>
+                  <code>{f.cvss}</code>
+                </td>
+                <td>{f.description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </>
   )}
   {p.data.remediation.length > 0 && (

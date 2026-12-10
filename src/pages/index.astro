@@ -1,6 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
-import { readFile } from 'node:fs/promises';
+import certs from '../data/certifications.json';
+import skills from '../data/skills.json';
+import education from '../data/education.json';
+import hacktivities from '../data/hacktivities.json';
+import testimonialData from '../data/testimonials.json';
 import Base from '../layouts/Base.astro';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) =>
@@ -12,47 +16,12 @@ const writeups = (await getCollection('writeups', ({ data }) => !data.draft)).so
 
 // Build-time computed stats — visible without JavaScript.
 const findings = projects.reduce((n, p) => n + (p.data.findingsCount ?? 0), 0);
-let certs: Array<{ status: string }> = [];
-try {
-  certs = JSON.parse(
-    await readFile(new URL('../data/certifications.json', import.meta.url), 'utf8')
-  );
-} catch {
-  certs = [];
-}
 const certsCompleted = certs.filter((c) => c.status === 'Complete').length;
 
 const featured = projects.filter((p) => p.data.featured).slice(0, 3);
 const latestWriteups = writeups.slice(0, 3);
 
-let skills: Array<{ group: string; items: string[] }> = [];
-let education: Array<{ school: string; program: string; period: string; detail: string }> = [];
-let hacktivities: Array<{
-  title: string;
-  type: string;
-  date: string;
-  url: string;
-  description: string;
-}> = [];
-let testimonials: Array<{ quote: string; author: string }> = [];
-try {
-  skills = JSON.parse(await readFile(new URL('../data/skills.json', import.meta.url), 'utf8'));
-} catch {}
-try {
-  education = JSON.parse(
-    await readFile(new URL('../data/education.json', import.meta.url), 'utf8')
-  );
-} catch {}
-try {
-  hacktivities = JSON.parse(
-    await readFile(new URL('../data/hacktivities.json', import.meta.url), 'utf8')
-  );
-} catch {}
-try {
-  testimonials = JSON.parse(
-    await readFile(new URL('../data/testimonials.json', import.meta.url), 'utf8')
-  );
-} catch {}
+const testimonials: Array<{ quote: string; author: string }> = testimonialData;
 ---
 
 <Base
@@ -166,7 +135,7 @@ try {
       <div class="card">
         <h3>Certifications</h3>
         <ul>
-          {certs.slice(0, 4).map((c: any) => (
+          {certs.slice(0, 4).map((c) => (
             <li>
               {c.title} — {c.issuer} <span class="badge complete">{c.status}</span>
             </li>
@@ -258,7 +227,7 @@ try {
     <section aria-labelledby="testi-h">
       <h2 id="testi-h">Testimonials</h2>
       <div class="cards">
-        {testimonials.map((t: any) => (
+        {testimonials.map((t) => (
           <figure class="card">
             <blockquote>{t.quote}</blockquote>
             <figcaption>— {t.author}</figcaption>

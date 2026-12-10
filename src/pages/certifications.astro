@@ -1,12 +1,6 @@
 ---
-import { readFile } from 'node:fs/promises';
+import certs from '../data/certifications.json';
 import Base from '../layouts/Base.astro';
-let certs: any[] = [];
-try {
-  certs = JSON.parse(
-    await readFile(new URL('../data/certifications.json', import.meta.url), 'utf8')
-  );
-} catch {}
 ---
 
 <Base
