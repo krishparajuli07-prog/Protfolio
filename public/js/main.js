@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
     filter.addEventListener('change', (e) => {
       const v = e.target.value;
       cards.forEach((c) => {
-        const tags = (c.getAttribute('data-tags') || '').split(' ');
+        const tags = JSON.parse(c.dataset.tags);
         c.toggleAttribute('hidden', v !== 'all' && !tags.includes(v));
       });
     });

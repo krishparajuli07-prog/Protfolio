@@ -28,3 +28,17 @@ test('resume supports printing without inline event handlers or a fake PDF', asy
   assert.doesNotMatch(page, /href=["'].*resume\.pdf/);
   await assert.rejects(access('dist/resume.pdf'), { code: 'ENOENT' });
 });
+
+test('built pages render the portfolio records and completed certification count', async () => {
+  const home = await readFile('dist/index.html', 'utf8');
+  const certs = JSON.parse(await readFile('src/data/certifications.json', 'utf8'));
+  const page = await readFile('dist/certifications/index.html', 'utf8');
+  for (const cert of certs) assert.ok(page.includes(cert.title.replaceAll('&', '&amp;')));
+  const count = certs.filter((cert) => cert.status === 'Complete').length;
+  assert.match(
+    home,
+    new RegExp(
+      'data-count="' + count + '">' + count + '</strong>\\s*<span>certifications completed'
+    )
+  );
+});

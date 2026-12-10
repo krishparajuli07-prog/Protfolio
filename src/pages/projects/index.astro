@@ -25,7 +25,7 @@ const allTags = [...new Set(projects.flatMap((p) => p.data.tags))].sort();
   </select>
   <div class="cards">
     {projects.map((p) => (
-      <article class="card" data-tags={p.data.tags.join(' ')}>
+      <article class="card" data-tags={JSON.stringify(p.data.tags)}>
         <h2>
           <a href={`${import.meta.env.BASE_URL}projects/${p.id}/`}>{p.data.title}</a>
         </h2>

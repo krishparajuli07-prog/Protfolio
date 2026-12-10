@@ -241,6 +241,9 @@ button:focus-visible {
 .badge.planned {
   color: var(--muted);
 }
+.findings-scroll {
+  overflow-x: auto;
+}
 table.findings {
   width: 100%;
   border-collapse: collapse;

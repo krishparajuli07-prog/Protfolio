@@ -21,7 +21,7 @@ flowchart LR
 
 ## Quick start
 
-Use Node 22.22.2 (`nvm use`) or Node 24.15+ before installing dependencies.
+Use Node 22.23.4 (`nvm use`) or Node 24.15+ before installing dependencies.
 
 Local: `npm ci && npm run dev` → <http://localhost:4321>
 Docker dev: `docker compose --profile dev up`
